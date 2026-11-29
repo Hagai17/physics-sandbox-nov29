@@ -1,0 +1,76 @@
+/* GRAVITYARD — page chrome: top bar, toolbar, stage, HUD footer. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #1d2733;
+  color: #f2f5f7;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+#app { display: flex; flex-direction: column; height: 100vh; max-width: 1360px; margin: 0 auto; }
+
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 10px 14px;
+  background: #243447; border-bottom: 3px solid #f2b705;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; }
+.logo { font-size: 26px; font-weight: 900; letter-spacing: 1px; color: #f2b705; }
+.tagline { font-size: 13px; color: #b9c7d6; }
+.modes { display: flex; gap: 8px; }
+.modes button, .controls button {
+  background: #33465e; color: #eaf1f7; border: 2px solid #4a6076;
+  border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+.modes button:hover, .controls button:hover { background: #41597a; }
+.modes button.active, .controls button.active {
+  background: #f2b705; color: #1d2733; border-color: #f2b705;
+}
+
+#toolbar {
+  display: flex; gap: 8px; padding: 10px 14px;
+  background: #2b3d52; border-bottom: 2px solid #1a2531;
+  flex-wrap: wrap;
+}
+.tool {
+  display: flex; align-items: center; gap: 7px;
+  background: #33465e; color: #eaf1f7; border: 2px solid #4a6076;
+  border-radius: 9px; padding: 7px 11px; font-size: 14px; font-weight: 700;
+  cursor: pointer; min-width: 108px;
+}
+.tool:hover { background: #41597a; }
+.tool.active { background: #f2b705; color: #1d2733; border-color: #ffd94d; }
+.swatch { width: 16px; height: 16px; border-radius: 4px; border: 2px solid rgba(0,0,0,.35); flex: none; }
+.swatch.icon { display: grid; place-items: center; background: #1d2733; color: #f2b705; font-size: 12px; }
+.tool-key {
+  margin-left: auto; background: rgba(0,0,0,.28); color: #fff;
+  border-radius: 5px; padding: 1px 6px; font-size: 12px;
+}
+.tool.active .tool-key { background: rgba(0,0,0,.18); color: #1d2733; }
+
+#stage { position: relative; flex: 1; min-height: 0; background: #0f1720; }
+#game { display: block; width: 100%; height: 100%; object-fit: contain; cursor: crosshair; }
+
+#intro {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(15, 23, 32, 0.72); padding: 24px; gap: 12px;
+}
+#intro h1 { font-size: 64px; font-weight: 900; letter-spacing: 4px; color: #f2b705;
+  text-shadow: 0 4px 0 #7d4f16, 0 8px 24px rgba(0,0,0,.6); }
+.intro-sub { font-size: 19px; color: #dfe9f2; }
+#intro p { max-width: 640px; font-size: 16px; line-height: 1.55; color: #eaf1f7; }
+#intro ul { list-style: none; font-size: 15px; color: #c8d6e2; line-height: 1.8; }
+#intro b { color: #ffd94d; }
+.intro-goal { background: rgba(242,183,5,.16); border: 2px solid #f2b705; border-radius: 10px; padding: 10px 18px; }
+
+#hud {
+  display: flex; align-items: center; gap: 18px; padding: 9px 14px;
+  background: #243447; border-top: 2px solid #1a2531; font-size: 14px;
+}
+#message { font-weight: 700; color: #ffd94d; flex: 1 1 auto; min-width: 0; }
+#hint { color: #b9c7d6; }
+#stats { color: #dfe9f2; font-weight: 600; white-space: nowrap; }
+.controls { display: flex; gap: 8px; }
+.controls button { padding: 6px 10px; font-size: 13px; }

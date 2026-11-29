@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAVITYARD — Build, Break, Deliver</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🏗️ GRAVITYARD</span>
+      <span class="tagline">Build it. Break it. Deliver the cargo.</span>
+    </div>
+    <div class="modes">
+      <button data-mode="sandbox">🛠 Sandbox</button>
+      <button data-mode="bridge" class="active">🌉 Bridge the Gap</button>
+      <button data-mode="topple">💥 Topple the Tower</button>
+    </div>
+  </header>
+
+  <div id="toolbar" aria-label="Build tools"></div>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="intro">
+      <h1>GRAVITYARD</h1>
+      <p class="intro-sub">A physics sandbox where everything you build can fall apart.</p>
+      <p>Drag <b>wood</b> and <b>steel</b> beams to span the gap. Bolt on <b>wheels</b>,
+      tie on <b>balloons</b>, string <b>ropes</b> — then roll the yellow cargo crate
+      to the flag. Or plant a <b>bomb</b> and watch a stone tower come down.</p>
+      <ul>
+        <li><b>1–0</b> pick a tool &nbsp;·&nbsp; <b>drag</b> to build &nbsp;·&nbsp; <b>Space</b> pause</li>
+        <li><b>R</b> reset &nbsp;·&nbsp; <b>W</b> wind &nbsp;·&nbsp; <b>Alt+drag</b> free placement (no snap)</li>
+        <li>Red <b>!</b> on a beam means it is about to snap — brace it or lighten it.</li>
+      </ul>
+      <p class="intro-goal">🌉 <b>Bridge the Gap:</b> get the CARGO crate to the flag.<br>
+      💥 <b>Topple the Tower:</b> 3 bombs, one stone tower, zero survivors.</p>
+    </div>
+  </div>
+
+  <footer id="hud">
+    <span id="message"></span>
+    <span id="hint"></span>
+    <span id="stats"></span>
+    <span class="controls">
+      <button id="pauseBtn">⏸ Pause</button>
+      <button id="windBtn">🌬 Wind: calm</button>
+      <button id="resetBtn">↺ Reset</button>
+      <button id="soundBtn">🔊 Sound on</button>
+    </span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
